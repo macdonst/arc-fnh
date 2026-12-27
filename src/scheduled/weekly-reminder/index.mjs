@@ -45,6 +45,15 @@ export async function handler() {
     return
   }
 
+  // Only continue if the next game is within 7 days
+  const gameDate = new Date(next.date)
+  const now = new Date()
+  const oneWeek = 7 * 24 * 60 * 60 * 1000
+
+  if (gameDate - now > oneWeek) {
+    return
+  }
+
   const fulltime = await getFulltimePlayers()
   const cancellations = await getPlayerInfo(next.cancellations)
   const spares = await getPlayerInfo(next.spares)
